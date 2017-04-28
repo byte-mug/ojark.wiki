@@ -6,6 +6,7 @@ portset {
     open_ports [ ssh, smtp, smtps, imaps, http, https ]
 }
 
+# These definitions are Lists of IP-addresses or networks.
 ipset {
     # http://en.wikipedia.org/wiki/Reserved_IP_addresses
     blocked_nets [
@@ -25,8 +26,9 @@ ipset {
     ]
 }
 
+# And finally, the filter rules.
 filter {
-    # Input-Rule, called 'e1k0_in'
+    # Input-Ruleset, called 'e1k0_in'
     # Keep in mind: Last matching rule wins.
     #    (Like OpenBSD's PF, Unlike Linux' iptables)
     e1k0_in [
