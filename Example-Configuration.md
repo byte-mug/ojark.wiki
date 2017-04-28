@@ -27,7 +27,8 @@ ipset {
 
 filter {
     # Input-Rule, called 'e1k0_in'
-    # Keep in mind: Last matching rule wins. (Like OpenBSD's PF, Unlike Linux' iptables)
+    # Keep in mind: Last matching rule wins.
+    #    (Like OpenBSD's PF, Unlike Linux' iptables)
     e1k0_in [
         # Block all traffic!
         { action block }
@@ -40,5 +41,4 @@ filter {
         { ip { to blocked_nets }, action block }
     ]
 }
-
 ```
