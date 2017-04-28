@@ -36,7 +36,7 @@ filter {
         { action block }
 
         # Allow all ports from 'open_ports'
-        { port { to open_ports }, action pass }
+        { port { to open_ports }, type tcp, action pass }
 
         # Block Reserved IP addresses!
         { ip { from blocked_nets }, action block }
